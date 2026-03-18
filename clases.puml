@@ -1,0 +1,43 @@
+
+@startuml
+' Definimos la Clase Padre
+class Animal {
+  - identificador : String
+  - especie : String
+  - peso : Float
+  + get_identificador() : String
+  + set_peso(nuevo_peso: Float) : void
+  + calcular_racion() : void
+}
+
+' Definimos Clases Hijas
+class Mamifero {
+  - meses_gestacion : Float
+  + get_meses_gestacion() : Float
+  + calcular_racion() : void <<Polimorfismo>>
+}
+
+class Reptil {
+  - es_venenoso : Boolean
+  + get_es_venenoso() : Boolean
+  + calcular_racion() : void <<Polimorfismo>>
+}
+
+' Relación de Herencia
+Animal <|-- Mamifero
+Animal <|-- Reptil
+
+class ItemInventario {
+  - codigo : String
+  - nombre : String
+  - cantidad : Integer
+  + gestionar_uso() : String
+}
+
+class Alimento {
+  - tipo_dieta : String
+  + gestionar_uso() : String <<Polimorfismo>>
+}
+
+ItemInventario <|-- Alimento
+@enduml

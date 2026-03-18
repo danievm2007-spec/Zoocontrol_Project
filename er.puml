@@ -1,0 +1,34 @@
+
+@startuml
+' Ocultamos los métodos para enfocarnos solo en los datos
+hide circle
+skinparam linetype ortho
+
+entity "Animal" as animal {
+  * id_animal : VARCHAR [PK]
+  --
+  * especie : VARCHAR
+  * peso : DECIMAL
+  tipo_animal : VARCHAR
+}
+
+entity "Inventario" as inv {
+  * id_item : VARCHAR [PK]
+  --
+  * nombre : VARCHAR
+  * cantidad_stock : INT
+  categoria_item : VARCHAR
+}
+
+entity "Registro_Alimentacion" as reg {
+  * id_registro : INT [PK]
+  --
+  * id_animal : VARCHAR [FK]
+  * id_item : VARCHAR [FK]
+  * fecha_hora : DATETIME
+  cantidad_usada : DECIMAL
+}
+
+animal ||--o{ reg : recibe
+inv ||--o{ reg : es consumido en
+@enduml

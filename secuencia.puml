@@ -1,0 +1,23 @@
+
+@startuml
+actor "Cuidador" as user
+participant "interfaz_consola" as UI
+participant "leon : Mamifero" as leon
+participant "carne : Alimento" as carne
+
+user -> UI : solicitar_alimentar("M001", "AL-01")
+activate UI
+
+UI -> leon : calcular_racion()
+activate leon
+leon --> UI : retorna 9.5 (kg)
+deactivate leon
+
+UI -> carne : gestionar_uso(9.5)
+activate carne
+carne --> UI : retorna "Distribuir en dieta Carnívora. Stock restado."
+deactivate carne
+
+UI --> user : Imprimir confirmación en pantalla
+deactivate UI
+@enduml
